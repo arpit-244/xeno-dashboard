@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Data Platform - Mock Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100 p-4 md:p-8">
+    <div class="cdp-wrap">
+      <div class="cdp-header">
+        <div>
+          <p class="cdp-title">Customer Data Platform</p>
+          <p class="cdp-subtitle">Ingestion Monitor &amp; Engagement Analytics</p>
+        </div>
+        <span class="badge-live"><span class="dot"></span> Live feed</span>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <p class="metric-label">Total customers</p>
+          <p class="metric-value" id="m-total">—</p>
+          <p class="metric-delta delta-up" id="m-total-d"></p>
+        </div>
+        <div class="metric-card">
+          <p class="metric-label">Avg. engagement</p>
+          <p class="metric-value" id="m-avg">—</p>
+          <p class="metric-delta" id="m-avg-d" style="color:var(--color-text-secondary)">out of 120</p>
+        </div>
+        <div class="metric-card">
+          <p class="metric-label">Active accounts</p>
+          <p class="metric-value" id="m-active">—</p>
+          <p class="metric-delta delta-up" id="m-active-d"></p>
+        </div>
+        <div class="metric-card">
+          <p class="metric-label">Enterprises</p>
+          <p class="metric-value" id="m-ent">—</p>
+          <p class="metric-delta" style="color:var(--color-text-secondary)">unique orgs</p>
+        </div>
+      </div>
+
+      <div class="panels">
+        <div class="card">
+          <p class="card-title">Engagement distribution</p>
+          <div class="legend-row">
+            <span><span class="legend-dot" style="background:#378ADD"></span> Engagement score</span>
+            <span style="margin-left:auto; color:var(--color-text-tertiary)" id="chart-range"></span>
+          </div>
+          <div style="position:relative;width:100%;height:200px;">
+            <canvas id="engChart" role="img" aria-label="Bar chart showing engagement scores for each customer over the last 30 days"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <p class="card-title">Weekly ingestion volume</p>
+          <div class="legend-row">
+            <span><span class="legend-dot" style="background:#1D9E75"></span> Records ingested</span>
+            <span><span class="legend-dot" style="background:#F09595"></span> Errors</span>
+          </div>
+          <div style="position:relative;width:100%;height:200px;">
+            <canvas id="volChart" role="img" aria-label="Grouped bar chart of weekly API ingestion volume and error counts"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <p class="card-title" style="margin:0">Recent API ingestions</p>
+          <input class="search-input" type="text" id="search" placeholder="Search name or company…">
+        </div>
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="active">Active</button>
+          <button class="filter-btn" data-filter="trial">Trial</button>
+          <button class="filter-btn" data-filter="inactive">Inactive</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Customer</th>
+                <th>Email</th>
+                <th>Company</th>
+                <th>Status</th>
+                <th>Engagement <i class="ti ti-selector sort-icon" aria-hidden="true"></i></th>
+                <th>7-day trend</th>
+              </tr>
+            </thead>
+            <tbody id="table-body">
+              <tr><td colspan="7"><div class="empty-state">Loading data…</div></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:12px;color:var(--color-text-tertiary);margin:10px 0 0;text-align:right" id="row-count"></p>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
